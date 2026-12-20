@@ -14,3 +14,15 @@
 .mobile-gallery-more summary span{color:var(--muted);font-size:.85em;margin-left:8px}
 .mobile-gallery-sets{margin-top:24px}
 @media(max-width:700px){.mobile-gallery-grid .story-collage-phones{grid-template-columns:repeat(min(2,var(--story-count)),minmax(0,304px));gap:16px}}
+
+/* Never stretch the detailed raster beyond its actual crop. */
+.case .story-shot{width:min(100%,var(--bitmap-max,100%));max-width:100%}
+.case .story-visuals>.story-shot{justify-self:start}
+.case .story-visuals>.story-phone{justify-self:center}
+.case .mobile-gallery-grid>.story-phone{justify-self:start}
+.case .mobile-gallery-grid .story-collage-phones,.case .story-visuals .story-collage-phones{grid-template-columns:repeat(var(--story-count),minmax(0,var(--native-row-max,304px)))}
+.case .story-collage-sheets{grid-template-columns:repeat(var(--story-count),minmax(0,1fr))}
+@media(max-width:700px){.case .mobile-gallery-grid .story-collage-phones,.case .story-visuals .story-collage-phones{grid-template-columns:repeat(min(2,var(--story-count)),minmax(0,var(--native-row-max,304px)))}.case .story-collage-sheets{grid-template-columns:repeat(min(2,var(--story-count)),minmax(0,1fr))}}
+.case .case-opening:not(.case-opening-multi){max-width:var(--opening-bitmap,100%)}
+.case .case-opening-multi{grid-template-columns:repeat(4,minmax(0,var(--opening-bitmap,1fr)))}
+@media(max-width:580px){.case .case-opening-multi{grid-template-columns:repeat(2,minmax(0,var(--opening-bitmap,1fr)))}}
